@@ -94,63 +94,67 @@
 
 ## Plan
 
-1) Prerequisites (You)
-   - Install Node.js LTS (>= 18) on your machine(s).
-   - Ensure Git is installed and available in your shell.
-   - Verify your network allows outbound HTTPS to public APIs.
+1) Prerequisites (You) – DONE
+    - Install Node.js LTS (>= 18) on your machine(s).
+    - Ensure Git is installed and available in your shell.
+    - Verify your network allows outbound HTTPS to public APIs.
 
-2) Project setup (We)
-   - Initialize the project with metadata, license, and repository.
-   - Configure the CLI entry point and command name.
-   - Add minimal linting/formatting and usage notes.
+2) Project setup (We) – DONE
+    - Initialize the project with metadata, license, and repository.
+    - Configure the CLI entry point and command name.
+    - Add minimal linting/formatting and usage notes.
 
-3) OS-native configuration (We)
-   - Select the OS-native config directory for persistent settings.
-   - Define a simple schema for stored data (addresses, fiat, alerts, preferences).
-   - Implement first-run initialization and safe read/write helpers.
+3) OS-native configuration (We) – DONE
+    - Select the OS-native config directory for persistent settings.
+    - Define a simple schema for stored data (addresses, fiat, alerts, preferences).
+    - Implement first-run initialization and safe read/write helpers.
 
-4) Providers and constraints (We)
-   - Choose primary and fallback sources for price and ATH.
-   - Choose sources for block height, mempool stats, and address balances.
-   - Choose exchange APIs for order book depth and define depth bands.
-   - Document rate limits, timeouts, and error handling.
+4) Providers and constraints (We) – DONE
+   - Prefer Umbrel (LAN) where configured and reachable:
+     - Chain height, recent blocks, mempool stats (Umbrel mempool backend or Electrs/Esplora HTTP).
+     - Address balances via Umbrel Electrs/Esplora if exposed; otherwise public Esplora fallback.
+   - Market data from external sources:
+     - Price/ATH: CoinGecko primary; Coinbase fallback.
+     - Order book depth: exchange APIs (default Kraken), configurable list.
+   - Implement provider selection with timeouts and fallbacks; surface which provider is used.
+   - No personal endpoints or addresses are committed; configuration is local-only.
 
-5) Address book management (We)
+5) Address book management (We) – DONE
    - Implement add/remove/list commands backed by the config store.
    - Validate addresses before saving; give clear confirmations.
 
-6) Holdings and valuation (We)
-   - Fetch balances for saved addresses (confirmed; optionally include unconfirmed).
-   - Fetch current price and compute cumulative fiat value.
-   - Present totals and per-address breakdown.
+6) Holdings and valuation (We) – DONE
+    - Fetch balances for saved addresses (confirmed; optionally include unconfirmed).
+    - Fetch current price and compute cumulative fiat value.
+    - Present totals and per-address breakdown.
 
-7) Current price (We)
-   - Implement a command to display current BTC price with fallback and timeouts.
+7) Current price (We) – DONE
+    - Implement a command to display current BTC price with fallback and timeouts.
 
-8) Current ATH (We)
-   - Implement a command to display ATH value and date.
+8) Current ATH (We) – DONE
+    - Implement a command to display ATH value and date.
 
-9) Block height (We)
-   - Implement a command to fetch and show current block count.
+9) Block height (We) – DONE
+    - Implement a command to fetch and show current block count.
 
-10) Chain reorg alerts (We)
+10) Chain reorg alerts (We) – DONE
     - Implement a watch that periodically checks recent blocks for ≥3-block reorgs.
-    - Persist minimal state to avoid duplicate alerts.
+    - Persist minimal state to avoid duplicate alerts. (Optional)
 
-11) Mempool percentage of a block (We)
+11) Mempool percentage of a block (We) – DONE
     - Retrieve mempool size and compute percentage relative to single-block capacity.
     - Expose via a dedicated command.
 
-12) Order book depth (We)
+12) Order book depth (We) – DONE
     - Query selected exchanges and aggregate cumulative bid/ask depth around mid-price.
     - Output a concise depth summary.
 
-13) Address spending alerts (We)
+13) Address spending alerts (We) – DONE
     - Monitor saved addresses for spends; include mempool and confirmed events where possible.
     - Store last-seen transactions to deduplicate notifications.
     - Provide enable/disable toggles in config.
 
-14) Fiat selection (We + You)
+14) Fiat selection (We + You) – DONE
     - Implement a fiat preference in config and honor it across outputs.
     - (You) Set your preferred fiat in the tool once implemented.
 
@@ -158,10 +162,14 @@
     - Verify execution on Windows, macOS, and Linux terminals.
     - Ensure executable permissions and line endings are correct on Unix.
 
-16) Reliability and limits (We)
+16) Reliability and limits (We) – DONE
     - Add request timeouts, retries with backoff, and simple caching.
     - Provide clear error messages and fallbacks when providers fail.
 
-17) Local install and run (You)
+17) Local install and run (You) – DONE
     - Install/link the CLI locally and run each command end-to-end.
     - Report any environment-specific issues.
+
+18) Terminal dashboard (We – later)
+    - Add a full-screen TUI dashboard with live panels (price/ATH, height, mempool %, fees, order book, balances) and simple charts.
+    - Prefer `neo-blessed` + `blessed-contrib` (or similar) with 5–15s refresh cadence and caching.

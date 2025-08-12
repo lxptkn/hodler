@@ -82,9 +82,12 @@
 - Observability: Optional verbose mode for diagnostics; no telemetry by default.
 
 ### 9. Data Sources (initial)
-- Price & ATH: primary CoinGecko; fallback Coinbase Spot.
-- Address balances, block height, mempool stats: mempool.space (Esplora API).
-- Order book depth: selected exchange public APIs (e.g., Coinbase, Kraken, Binance), prioritizing no‑auth endpoints.
+- Chain data preference: use user's Umbrel over LAN when configured and reachable.
+  - Block height, recent blocks, mempool stats via Umbrel's mempool backend or Electrs/Esplora HTTP.
+  - Address balances via Umbrel Electrs/Esplora if exposed; otherwise mempool.space (Esplora) fallback.
+- Market data:
+  - Price & ATH: primary CoinGecko; fallback Coinbase Spot.
+  - Order book depth: selected exchange public APIs (e.g., Kraken default; Coinbase/Binance optional), no‑auth where possible.
 - All providers must have published uptime and rate limits suitable for CLI usage.
 
 ### 10. Configuration (OS‑native)
@@ -110,6 +113,7 @@
   - mempool: show mempool size as % of a single block
   - orderbook: show depth around mid‑price; configurable bands/exchanges
 - Output modes: human‑readable default; JSON with a flag for scripting.
+ - Surface which provider was used (e.g., Umbrel vs public) for transparency.
 
 ### 12. Error Handling Principles
 - Timeouts and limited retries; fail fast with clear messages.

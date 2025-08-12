@@ -19,6 +19,8 @@
   "dependencies": {
     "axios": "^1.11.0",
     "bitcoin-address-validation": "^3.0.0",
+    "blessed": "^0.1.81",
+    "blessed-contrib": "^4.11.0",
     "boxen": "^8.0.1",
     "chalk": "^5.5.0",
     "commander": "^14.0.0",

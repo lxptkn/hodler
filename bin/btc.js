@@ -20,6 +20,7 @@ import { fetchAthUSD } from '../src/providers/ath.js';
 import { fetchAddressSats, fetchAddressTxSummary } from '../src/providers/address.js';
 import { getLastSeenSpendCount, setLastSeenSpendCount } from '../src/config.js';
 import { aggregateDepth, fetchKrakenDepth, summarizeDepth } from '../src/providers/orderbook.js';
+import { createDashboard } from '../src/tui/dashboard.js';
 
 const program = new Command();
 
@@ -280,6 +281,15 @@ program
       console.error(chalk.red(e.message || 'Failed to fetch order book'));
       process.exitCode = 1;
     }
+  });
+
+program
+  .command('dashboard')
+  .description('Launch live terminal dashboard')
+  .option('-r, --refresh <seconds>', 'Refresh interval', '10')
+  .action(async opts => {
+    const seconds = Math.max(3, Number(opts.refresh) || 10);
+    await createDashboard({ refreshSeconds: seconds });
   });
 
 program

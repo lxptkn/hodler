@@ -115,5 +115,3 @@ hodler fiat:set USD          # set default fiat used by commands (override with 
 
 Notes
 - On Windows, `npm link` creates a shim in your global npm bin; it's on PATH by default with Node's installer. If `hodler` is not recognized, re-open the terminal or ensure the npm global bin is on PATH.
-
-

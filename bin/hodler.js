@@ -25,7 +25,7 @@ import { createDashboard } from '../src/tui/dashboard.js';
 const program = new Command();
 
 program
-  .name('btc')
+  .name('hodler')
   .description('Bitcoin CLI tool')
   .version('0.1.0');
 
@@ -33,7 +33,7 @@ program
   .command('hello')
   .description('Sanity check command')
   .action(() => {
-    console.log(chalk.green('BTC CLI is set up.'));
+    console.log(chalk.green('HODLER CLI is set up.'));
   });
 
 program
@@ -299,7 +299,7 @@ program
   .action(async opts => {
     const addrs = listAddresses();
     if (!addrs.length) {
-      console.log('No saved addresses to watch. Add some with `btc addr:add <addr>`.');
+      console.log('No saved addresses to watch. Add some with `hodler addr:add <addr>`.');
       return;
     }
     const intervalMs = Math.max(10, Number(opts.interval) || 60) * 1000;
@@ -323,5 +323,3 @@ program
   });
 
 program.parseAsync(process.argv);
-
-

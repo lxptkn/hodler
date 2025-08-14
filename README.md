@@ -1,4 +1,4 @@
-# BTC CLI
+# HODLER CLI
 
 Simple Bitcoin CLI tool. Work in progress.
 
@@ -8,23 +8,23 @@ Simple Bitcoin CLI tool. Work in progress.
 
 ```
 git clone <this-repo>
-cd btc
+cd hodler
 npm install
 npm link
 ```
 
-This creates a global shim so you can run `btc` from any terminal and directory (not just inside the project).
+This creates a global shim so you can run `hodler` from any terminal and directory (not just inside the project).
 
 - Remove the global link later (optional):
 
 ```
-npm unlink -g btc
+npm unlink -g hodler
 ```
 
 After publishing to npm (optional), users can do:
 
 ```
-npm i -g btc
+npm i -g hodler
 ```
 
 ### Prerequisites by OS
@@ -61,13 +61,13 @@ npm link
 Sanity check:
 
 ```
-btc hello
+hodler hello
 ```
 
 Show config path and current config:
 
 ```
-btc config
+hodler config
 ```
 
 ## Providers
@@ -82,38 +82,38 @@ Prefer using your own Umbrel (LAN) where possible for chain data. The CLI adds b
   - Umbrel mempool API base: `http://YOUR-UMBREL:4080/api`
   - Umbrel Electrs/Esplora HTTP: `http://YOUR-UMBREL:3002`
 
-To set providers, run the CLI once (`btc config`) then edit the local config file path shown in the output. Keep your Umbrel host/IP private and on LAN/VPN only. If you don’t set Umbrel endpoints, the CLI will use public providers.
+To set providers, run the CLI once (`hodler config`) then edit the local config file path shown in the output. Keep your Umbrel host/IP private and on LAN/VPN only. If you don't set Umbrel endpoints, the CLI will use public providers.
 
 ### Example commands
 
 ```
-btc price                 # BTC/fiat and provider (add -f EUR, etc.)
-btc ath                   # all-time high
-btc height                # block height (Umbrel if set, else public)
-btc mempool-pct           # mempool bytes as % of 1,000,000 vB (use -b to override)
-btc orderbook -p 1        # order book depth within ±1% (default kraken)
-btc orderbook -p 1 -e kraken,coinbase,bitstamp,gemini  # aggregate across exchanges
-btc addr:add <addr>       # add address to local address book
-btc addr:list             # list saved addresses
-btc addr:remove <addr>    # remove address
-btc balance               # value for saved addresses (or pass addresses)
-btc balance:total         # cumulative total only (supports --json)
-btc reorg-watch -i 30     # watch for ≥3-block reorgs (poll every 30s)
-btc spend-watch -i 60     # watch saved addresses for new spends (poll every 60s)
-btc fiat:set USD          # set default fiat used by commands (override with -f)
+hodler price                 # BTC/fiat and provider (add -f EUR, etc.)
+hodler ath                   # all-time high
+hodler height                # block height (Umbrel if set, else public)
+hodler mempool-pct           # mempool bytes as % of 1,000,000 vB (use -b to override)
+hodler orderbook -p 1        # order book depth within ±1% (default kraken)
+hodler orderbook -p 1 -e kraken,coinbase,bitstamp,gemini  # aggregate across exchanges
+hodler addr:add <addr>       # add address to local address book
+hodler addr:list             # list saved addresses
+hodler addr:remove <addr>    # remove address
+hodler balance               # value for saved addresses (or pass addresses)
+hodler balance:total         # cumulative total only (supports --json)
+hodler reorg-watch -i 30     # watch for ≥3-block reorgs (poll every 30s)
+hodler spend-watch -i 60     # watch saved addresses for new spends (poll every 60s)
+hodler fiat:set USD          # set default fiat used by commands (override with -f)
 ```
 
 ## First-time setup
 
-1) Link the CLI (see Install) so `btc` is available in any terminal window.
-2) Run `btc config` once and open the shown file path.
+1) Link the CLI (see Install) so `hodler` is available in any terminal window.
+2) Run `hodler config` once and open the shown file path.
 3) (Optional) Set Umbrel endpoints:
    - `mempoolApiBase`: http://YOUR-UMBREL:4080/api
    - `esploraBase`:    http://YOUR-UMBREL:4080
 4) (Optional) Set your default fiat:
-   - `btc fiat:set USD`
+   - `hodler fiat:set USD`
 
 Notes
-- On Windows, `npm link` creates a shim in your global npm bin; it’s on PATH by default with Node’s installer. If `btc` is not recognized, re-open the terminal or ensure the npm global bin is on PATH.
+- On Windows, `npm link` creates a shim in your global npm bin; it's on PATH by default with Node's installer. If `hodler` is not recognized, re-open the terminal or ensure the npm global bin is on PATH.
 
 

@@ -101,7 +101,25 @@ hodler balance:total         # cumulative total only (supports --json)
 hodler reorg-watch -i 30     # watch for ≥3-block reorgs (poll every 30s)
 hodler spend-watch -i 60     # watch saved addresses for new spends (poll every 60s)
 hodler fiat:set USD          # set default fiat used by commands (override with -f)
+hodler dashboard              # launch live terminal dashboard
 ```
+
+## Dashboard
+
+The live terminal dashboard provides real-time Bitcoin data in a beautiful TUI interface:
+
+```
+hodler dashboard              # Launch with default 10s refresh
+hodler dashboard -r 5        # Launch with 5s refresh (min 3s)
+```
+
+The dashboard displays:
+- **Price & ATH**: Current BTC price and all-time high
+- **Mempool**: Visual progress bar showing mempool congestion
+- **Block Height**: Current blockchain height
+- **Order Book**: Visual depth meter for market liquidity
+- **Balances**: Stacked display of your saved addresses
+- **Live Log**: Real-time updates and notifications
 
 ## First-time setup
 
